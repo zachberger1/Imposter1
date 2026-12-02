@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משחק האימפוסטר — עריכה מלאה</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --danger: #f43f5e;
+      --danger-dark: #be123c;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--danger), var(--primary));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #062033;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #062033;
+      padding: 11px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+      padding: 11px 18px;
+      font-size: 1rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .chip button {
+      background: transparent;
+      color: var(--muted);
+      padding: 0 2px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .chip button:hover {
+      color: var(--danger);
+    }
+
+    .reveal-box {
+      background: var(--bg);
+      border: 2px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .secret-word {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 10px 0;
+      color: var(--primary);
+    }
+
+    .secret-word.imposter {
+      color: var(--danger);
+    }
+
+    .category-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-size: 2.3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--warning);
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .player-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-card.eliminated {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .category-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .notice {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">🕵️</div>
+        <div>
+          <h1>משחק האימפוסטר</h1>
+          <div class="subtitle">עריכה מלאה של שחקנים, מילים, קטגוריות וחוקים — נשמר אוטומטית בדפדפן</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="תפריט ראשי">
+        <button class="tab-btn active" data-tab="play">משחק</button>
+        <button class="tab-btn" data-tab="edit">עריכה מלאה</button>
+      </nav>
+    </header>
+
+    <!-- לשונית משחק -->
+    <section id="tab-play">
+      <div class="card" id="setup-panel">
+        <h2 class="card-title">
+          <span>הכנות לסיבוב</span>
+          <button class="btn-secondary" id="quick-edit-btn">ערוך שחקנים ומילים</button>
+        </h2>
+
+        <div class="grid-2">
+          <div>
+            <label for="select-category">קטגוריה לסיבוב</label>
+            <select id="select-category"></select>
+          </div>
+
+          <div>
+            <label for="imposter-count">מספר אימפוסטרים</label>
+            <input type="number" id="imposter-count" min="1" max="10" value="1" />
+          </div>
+
+          <div>
+            <label for="round-seconds">זמן דיון (בשניות)</label>
+            <input type="number" id="round-seconds" min="15" max="900" step="15" value="120" />
+          </div>
+
+          <div>
+            <label for="imposter-hint-toggle">רמז לאימפוסטר</label>
+            <select id="imposter-hint-toggle">
+              <option value="none">ללא רמז (רק המילה "אימפוסטר")</option>
+              <option value="category">הצג את שם הקטגוריה בלבד</option>
+              <option value="custom">הצג רמז מותאם אישית (אם קיים)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label class="row" style="cursor: pointer; color: var(--text);">
+            <input type="checkbox" id="override-word-toggle" style="width: auto;" />
+            <span>הגדר מילה סודית ידנית לסיבוב זה (עוקף הגרלה)</span>
+          </label>
+          <div id="manual-word-box" class="hidden" style="margin-top: 8px;">
+            <input type="text" id="manual-secret-word" placeholder="הקלד מילה סודית לסיבוב הנוכחי..." />
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;" class="row">
+          <button class="btn-primary" id="start-round-btn">התחל סיבוב חדש</button>
+          <span class="muted" id="players-summary"></span>
+        </div>
+      </div>
+
+      <!-- שלב חלוקת תפקידים -->
+      <div class="card hidden" id="pass-device-panel">
+        <div class="row" style="justify-content: space-between;">
+          <span class="category-pill" id="active-category-badge"></span>
+          <button class="btn-secondary" id="abort-round-btn">בטל סיבוב</button>
+        </div>
+
+        <div class="reveal-box">
+          <div class="muted">תור השחקן</div>
+          <h2 id="current-player-name" style="margin: 6px 0 14px; font-size: 1.7rem;"></h2>
+
+          <div id="role-hidden-state">
+            <p class="muted">העבר את המכשיר לשחקן ולחץ על הכפתור לצפייה בתפקיד</p>
+            <button class="btn-primary" id="reveal-role-btn">הצג תפקיד ומילה</button>
+          </div>
+
+          <div id="role-shown-state" class="hidden">
+            <div id="role-label" class="muted"></div>
+            <div id="role-secret" class="secret-word"></div>
+            <p id="role-extra-note" class="muted"></p>
+            <button class="btn-success" id="next-player-btn" style="margin-top: 10px;">הסתר והעבר לבא</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- שלב דיון והצבעה -->
+      <div class="card hidden" id="discussion-panel">
+        <div class="row" style="justify-content: space-between; align-items: flex-start;">
+          <div>
+            <span class="category-pill" id="discuss-category-badge"></span>
+            <h2 style="margin: 8px 0 4px;">שלב הדיון והשאלות</h2>
+            <div class="muted" id="starter-player-text"></div>
+          </div>
+
+          <div style="text-align: left;">
+            <div class="timer-display" id="timer-text">02:00</div>
+            <div class="row" style="margin-top: 6px;">
+              <button class="btn-secondary" id="toggle-timer-btn">השהה</button>
+              <button class="btn-secondary" id="reset-timer-btn">איפוס</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <div class="muted">שחקנים בסיבוב (לחץ "הדח" לסימון שחקן שהודח בהצבעה):</div>
+          <div class="player-grid" id="discuss-players-list"></div>
+        </div>
+
+        <div class="card" style="background: var(--bg); margin-top: 18px; margin-bottom: 0;">
+          <div class="row" style="justify-content: space-between;">
+            <strong>סיום סיבוב וחשיפת האמת</strong>
+            <div class="row">
+              <button class="btn-secondary" id="reveal-truth-btn">חשוף אימפוסטר ומילה</button>
+              <button class="btn-primary" id="play-again-btn">סיבוב חדש באותן הגדרות</button>
+            </div>
+          </div>
+          <div id="truth-reveal-box" class="hidden" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- לשונית עריכה מלאה -->
+    <section id="tab-edit" class="hidden">
+      <div id="edit-notice" class="notice hidden"></div>
+
+      <!-- עריכת שחקנים -->
+      <div class="card">
+        <h2 class="card-title">
+          <span>עריכת שחקנים</span>
+          <button class="btn-danger" id="clear-players-btn">נקה הכל</button>
+        </h2>
+
+        <form id="add-player-form" class="row">
+          <input type="text" id="new-player-input" placeholder="שם שחקן חדש (אפשר גם מופרד בפסיקים: דנה, יואב, נועה)" style="flex: 1; min-width: 220px;" />
+          <button type="submit" class="btn-primary">הוסף שחקן</button>
+        </form>
+
+        <div class="chip-list" id="editable-players-list"></div>
+      </div>
+
+      <!-- הוספת קטגוריה ומילים -->
+      <div class="card">
+        <h2 class="card-title">הוספת קטגוריה חדשה / מילים</h2>
+
+        <form id="add-category-form" class="grid-2">
+          <div>
+            <label for="new-category-name">שם קטגוריה</label>
+            <input type="text" id="new-category-name" placeholder="למשל: מאכלים, סרטים, מקצועות" required />
+          </div>
+
+          <div>
+            <label for="new-category-hint">רמז כללי לאימפוסטר (אופציונלי)</label>
+            <input type="text" id="new-category-hint" placeholder="למשל: משהו שאוכלים בצהריים" />
+          </div>
+
+          <div style="grid-column: 1 / -1;">
+            <label for="new-category-words">מילים בקטגוריה (מופרדות בפסיק או בשורה חדשה)</label>
+            <textarea id="new-category-words" placeholder="פיצה, פלאפל, סושי, המבורגר, שקשוקה"></textarea>
+          </div>
+
+          <div style="grid-column: 1 / -1;" class="row">
+            <button type="submit" class="btn-primary">שמור קטגוריה</button>
+            <button type="button" class="btn-secondary" id="reset-defaults-btn">שחזר נתוני ברירת מחדל</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- עריכת קטגוריות ומילים קיימות -->
+      <div class="card">
+        <h2 class="card-title">עריכת קטגוריות ומילים קיימות</h2>
+        <div id="categories-editor-container"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "imposter_game_full_editor_v1";
+
+    const DEFAULT_DATA = {
+      players: ["דנה", "איתי", "מאיה", "רון", "שירה"],
+      settings: {
+        categoryId: "all",
+        imposterCount: 1,
+        roundSeconds: 120,
+        imposterHintMode: "none"
+      },
+      categories: [
+        {
+          id: "places",
+          name: "מקומות",
+          hint: "מקום שאפשר לבקר בו",
+          words: ["חוף ים", "קולנוע", "ספרייה", "שדה תעופה", "סופרמרקט", "מוזיאון", "פארק שעשועים", "תחנת רכבת"]
+        },
+        {
+          id: "food",
+          name: "אוכל ושתייה",
+          hint: "משהו שצורכים ביום-יום",
+          words: ["פיצה", "פלאפל", "סושי", "קפה הפוך", "גלידה", "שקשוקה", "קרואסון", "אבטיח"]
+        },
+        {
+          id: "objects",
+          name: "חפצים",
+          hint: "חפץ שימושי",
+          words: ["מטרייה", "מפתח", "משקפי שמש", "שעון יד", "מטען", "מצלמה", "כרית", "סולם"]
+        },
+        {
+          id: "professions",
+          name: "מקצועות",
+          hint: "עיסוק או תפקיד",
+          words: ["אסטרונאוט", "שף", "טייס", "וטרינר", "ארכיאולוג", "כבאי", "מוזיקאי", "עיתונאי"]
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          players: Array.isArray(parsed.players) ? parsed.players : structuredClone(DEFAULT_DATA.players),
+          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+          categories: Array.isArray(parsed.categories) && parsed.categories.length
+            ? parsed.categories
+            : structuredClone(DEFAULT_DATA.categories)
+        };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadState();
+
+    let round = {
+      active: false,
+      assignments: [], // { name, isImposter, secretWord, categoryName, categoryHint, eliminated }
+      revealIndex: 0,
+      isRevealed: false,
+      starterName: "",
+      secretWord: "",
+      categoryName: "",
+      imposters: [],
+      secondsLeft: 120,
+      timerInterval: null,
+      running: false
+    };
+
+    function saveState(message = "") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (message) {
+        const notice = document.getElementById("edit-notice");
+        notice.textContent = message;
+        notice.classList.remove("hidden");
+        clearTimeout(notice._t);
+        notice._t = setTimeout(() => notice.classList.add("hidden"), 2500);
+      }
+    }
+
+    function parseWordsInput(text) {
+      return text
+        .split(/[\n,]+/)
+        .map(w => w.trim())
+        .filter(Boolean);
+    }
+
+    // ניווט בין לשוניות
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.getElementById("tab-play").classList.toggle("hidden", tab !== "play");
+        document.getElementById("tab-edit").classList.toggle("hidden", tab !== "edit");
+      });
+    });
+
+    document.getElementById("quick-edit-btn").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="edit"]').click();
+    });
+
+    // הגדרות סיבוב
+    const selectCategoryEl = document.getElementById("select-category");
+    const imposterCountEl = document.getElementById("imposter-count");
+    const roundSecondsEl = document.getElementById("round-seconds");
+    const imposterHintEl = document.getElementById("imposter-hint-toggle");
+    const overrideWordToggle = document.getElementById("override-word-toggle");
+    const manualWordBox = document.getElementById("manual-word-box");
+
+    overrideWordToggle.addEventListener("change", () => {
+      manualWordBox.classList.toggle("hidden", !overrideWordToggle.checked);
+    });
+
+    function syncSettingsFromInputs() {
+      state.settings.categoryId = selectCategoryEl.value;
+      state.settings.imposterCount = Math.max(1, parseInt(imposterCountEl.value, 10) || 1);
+      state.settings.roundSeconds = Math.max(15, parseInt(roundSecondsEl.value, 10) || 120);
+      state.settings.imposterHintMode = imposterHintEl.value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    [selectCategoryEl, imposterCountEl, roundSecondsEl, imposterHintEl].forEach(el => {
+      el.addEventListener("change", syncSettingsFromInputs);
+    });
+
+    function pickWordAndCategory() {
+      const selectedId = selectCategoryEl.value;
+      const customManual = document.getElementById("manual-secret-word").value.trim();
+
+      let poolCategories = state.categories.filter(c => c.words && c.words.length > 0);
+      if (selectedId !== "all") {
+        poolCategories = poolCategories.filter(c => c.id === selectedId);
+      }
+
+      if (!poolCategories.length && !customManual) {
+        return null;
+      }
+
+      const chosenCat = poolCategories.length
+        ? poolCategories[Math.floor(Math.random() * poolCategories.length)]
+        : { name: "מותאם אישית", hint: "", words: [] };
+
+      const chosenWord = overrideWordToggle.checked && customManual
+        ? customManual
+        : chosenCat.words[Math.floor(Math.random() * chosenCat.words.length)];
+
+      return {
+        categoryName: chosenCat.name,
+        categoryHint: chosenCat.hint || "",
+        secretWord: chosenWord
+      };
+    }
+
+    // התחלת סיבוב
+    document.getElementById("start-round-btn").addEventListener("click", () => {
+      syncSettingsFromInputs();
+
+      if (state.players.length < 3) {
+        alert("יש להוסיף לפחות 3 שחקנים כדי להתחיל משחק.");
+        return;
+      }
+
+      const maxImposters = Math.max(1, state.players.length - 1);
+      const impCount = Math.min(state.settings.imposterCount, maxImposters);
+
+      const picked = pickWordAndCategory();
+      if (!picked) {
+        alert("אין מילים בקטגוריה שנבחרה. הוסף מילים בלשונית 'עריכה מלאה' או הזן מילה ידנית.");
+        return;
+      }
+
+      const indices = state.players.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const imposterSet = new Set(indices.slice(0, impCount));
+
+      round.active = true;
+      round.categoryName = picked.categoryName;
+      round.secretWord = picked.secretWord;
+      round.imposters = [];
+      round.assignments = state.players.map((name, idx) => {
+        const isImposter = imposterSet.has(idx);
+        if (isImposter) round.imposters.push(name);
+        return {
+          name,
+          isImposter,
+          secretWord: picked.secretWord,
+          categoryName: picked.categoryName,
+          categoryHint: picked.categoryHint,
+          eliminated: false
+        };
+      });
+
+      round.starterName = state.players[Math.floor(Math.random() * state.players.length)];
+      round.revealIndex = 0;
+      round.isRevealed = false;
+      round.secondsLeft = state.settings.roundSeconds;
+      stopTimer();
+
+      document.getElementById("setup-panel").classList.add("hidden");
+      document.getElementById("discussion-panel").classList.add("hidden");
+      document.getElementById("truth-reveal-box").classList.add("hidden");
+      document.getElementById("pass-device-panel").classList.remove("hidden");
+
+      renderPassDevice();
+    });
+
+    function renderPassDevice() {
+      const current = round.assignments[round.revealIndex];
+      document.getElementById("active-category-badge").textContent = `קטגוריה: ${round.categoryName}`;
+      document.getElementById("current-player-name").textContent =
+        `${current.name} (${round.revealIndex + 1} מתוך ${round.assignments.length})`;
+
+      document.getElementById("role-hidden-state").classList.toggle("hidden", round.isRevealed);
+      document.getElementById("role-shown-state").classList.toggle("hidden", !round.isRevealed);
+
+      if (round.isRevealed) {
+        const secretEl = document.getElementById("role-secret");
+        const roleLabelEl = document.getElementById("role-label");
+        const extraEl = document.getElementById("role-extra-note");
+
+        if (current.isImposter) {
+          roleLabelEl.textContent = "התפקיד שלך בסיבוב זה:";
+          secretEl.textContent = "אתה האימפוסטר!";
+          secretEl.className = "secret-word imposter";
+
+          const mode = state.settings.imposterHintMode;
+          if (mode === "category") {
+            extraEl.textContent = `רמז קטגוריה: ${current.categoryName}`;
+          } else if (mode === "custom" && current.categoryHint) {
+            extraEl.textContent = `רמז: ${current.categoryHint}`;
+          } else {
+            extraEl.textContent = "נסה להשתלב בדיון מבלי לחשוף שאינך מכיר את המילה.";
+          }
+        } else {
+          roleLabelEl.textContent = "המילה הסודית שלך:";
+          secretEl.textContent = current.secretWord;
+          secretEl.className = "secret-word";
+          extraEl.textContent = "תאר את המילה ברמז חכם בלי לגלות אותה מיד.";
+        }
+
+        const isLast = round.revealIndex === round.assignments.length - 1;
+        document.getElementById("next-player-btn").textContent = isLast
+          ? "סיים חלוקה והתחל דיון"
+          : "הסתר והעבר לשחקן הבא";
+      }
+    }
+
+    document.getElementById("reveal-role-btn").addEventListener("click", () => {
+      round.isRevealed = true;
+      renderPassDevice();
+    });
+
+    document.getElementById("next-player-btn").addEventListener("click", () => {
+      round.isRevealed = false;
+      if (round.revealIndex < round.assignments.length - 1) {
+        round.revealIndex += 1;
+        renderPassDevice();
+      } else {
+        enterDiscussionPhase();
+      }
+    });
+
+    function enterDiscussionPhase() {
+      document.getElementById("pass-device-panel").classList.add("hidden");
+      document.getElementById("discussion-panel").classList.remove("hidden");
+      document.getElementById("discuss-category-badge").textContent = `קטגוריה: ${round.categoryName}`;
+      document.getElementById("starter-player-text").textContent =
+        `מתחיל את הסבב הראשון: ${round.starterName}`;
+
+      renderDiscussionPlayers();
+      updateTimerDisplay();
+      startTimer();
+    }
+
+    function renderDiscussionPlayers() {
+      const container = document.getElementById("discuss-players-list");
+      container.innerHTML = "";
+
+      round.assignments.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = `player-card ${p.eliminated ? "eliminated" : ""}`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = p.name;
+
+        const btn = document.createElement("button");
+        btn.className = "btn-danger";
+        btn.textContent = p.eliminated ? "החזר" : "הדח";
+        btn.addEventListener("click", () => {
+          round.assignments[idx].eliminated = !round.assignments[idx].eliminated;
+          renderDiscussionPlayers();
+        });
+
+        div.append(nameSpan, btn);
+        container.appendChild(div);
+      });
+    }
+
+    // טיימר
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById("timer-text").textContent = formatTime(round.secondsLeft);
+    }
+
+    function startTimer() {
+      stopTimer();
+      round.running = true;
+      document.getElementById("toggle-timer-btn").textContent = "השהה";
+      round.timerInterval = setInterval(() => {
+        if (round.secondsLeft > 0) {
+          round.secondsLeft -= 1;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      round.running = false;
+      document.getElementById("toggle-timer-btn").textContent = "המשך";
+      if (round.timerInterval) {
+        clearInterval(round.timerInterval);
+        round.timerInterval = null;
+      }
+    }
+
+    document.getElementById("toggle-timer-btn").addEventListener("click", () => {
+      if (round.running) stopTimer();
+      else startTimer();
+    });
+
+    document.getElementById("reset-timer-btn").addEventListener("click", () => {
+      stopTimer();
+      round.secondsLeft = state.settings.roundSeconds;
+      updateTimerDisplay();
+    });
+
+    document.getElementById("reveal-truth-btn").addEventListener("click", () => {
+      stopTimer();
+      const box = document.getElementById("truth-reveal-box");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div><strong>המילה הסודית:</strong> <span style="color: var(--primary); font-size: 1.15rem;">${escapeHtml(round.secretWord)}</span></div>
+        <div style="margin-top: 6px;"><strong>האימפוסטר(ים):</strong> <span style="color: var(--danger); font-size: 1.15rem;">${escapeHtml(round.imposters.join(", "))}</span></div>
+      `;
+    });
+
+    document.getElementById("play-again-btn").addEventListener("click", () => {
+      stopTimer();
+      document.getElementById("start-round-btn").click();
+    });
+
+    document.getElementById("abort-round-btn").addEventListener("click", abortToSetup);
+
+    function abortToSetup() {
+      stopTimer();
+      round.active = false;
+      document.getElementById("pass-device-panel").classList.add("hidden");
+      document.getElementById("discussion-panel").classList.add("hidden");
+      document.getElementById("setup-panel").classList.remove("hidden");
+    }
+
+    // עריכת שחקנים
+    document.getElementById("add-player-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("new-player-input");
+      const names = parseWordsInput(input.value);
+      if (!names.length) return;
+      names.forEach(name => {
+        if (!state.players.includes(name)) state.players.push(name);
+      });
+      input.value = "";
+      saveState("השחקנים עודכנו.");
+    });
+
+    document.getElementById("clear-players-btn").addEventListener("click", () => {
+      if (!confirm("למחוק את כל השחקנים?")) return;
+      state.players = [];
+      saveState("רשימת השחקנים נוקתה.");
+    });
+
+    // הוספת קטגוריה חדשה
+    document.getElementById("add-category-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const nameInput = document.getElementById("new-category-name");
+      const hintInput = document.getElementById("new-category-hint");
+      const wordsInput = document.getElementById("new-category-words");
+
+      const name = nameInput.value.trim();
+      const hint = hintInput.value.trim();
+      const words = [...new Set(parseWordsInput(wordsInput.value))];
+
+      if (!name) return;
+
+      const existing = state.categories.find(c => c.name === name);
+      if (existing) {
+        existing.words = [...new Set([...existing.words, ...words])];
+        if (hint) existing.hint = hint;
+      } else {
+        state.categories.push({
+          id: "cat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          hint,
+          words
+        });
+      }
+
+      nameInput.value = "";
+      hintInput.value = "";
+      wordsInput.value = "";
+      saveState(`הקטגוריה "${name}" נשמרה.`);
+    });
+
+    document.getElementById("reset-defaults-btn").addEventListener("click", () => {
+      if (!confirm("לשחזר את כל השחקנים, הקטגוריות והמילים לברירת המחדל?")) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveState("שוחזרו נתוני ברירת המחדל.");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      // עדכון רשימת קטגוריות בהגדרות
+      const currentCat = state.settings.categoryId;
+      selectCategoryEl.innerHTML = `<option value="all">כל הקטגוריות יחד</option>`;
+      state.categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.name} (${cat.words.length} מילים)`;
+        selectCategoryEl.appendChild(opt);
+      });
+      selectCategoryEl.value = [...selectCategoryEl.options].some(o => o.value === currentCat)
+        ? currentCat
+        : "all";
+
+      imposterCountEl.value = state.settings.imposterCount;
+      imposterCountEl.max = Math.max(1, state.players.length - 1);
+      roundSecondsEl.value = state.settings.roundSeconds;
+      imposterHintEl.value = state.settings.imposterHintMode;
+
+      document.getElementById("players-summary").textContent =
+        `${state.players.length} שחקנים פעילים`;
+
+      // רינדור שחקנים לעריכה
+      const playersList = document.getElementById("editable-players-list");
+      playersList.innerHTML = "";
+      state.players.forEach((name, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+
+        const span = document.createElement("span");
+        span.textContent = name;
+        span.title = "לחץ לשינוי שם";
+        span.style.cursor = "pointer";
+        span.addEventListener("click", () => {
+          const updated = prompt("ערוך שם שחקן:", name);
+          if (updated && updated.trim()) {
+            state.players[idx] = updated.trim();
+            saveState("שם השחקן עודכן.");
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "×";
+        delBtn.title = "מחק שחקן";
+        delBtn.addEventListener("click", () => {
+          state.players.splice(idx, 1);
+          saveState("השחקן הוסר.");
+        });
+
+        chip.append(span, delBtn);
+        playersList.appendChild(chip);
+      });
+
+      // רינדור קטגוריות ומילים לעריכה מלאה
+      const catContainer = document.getElementById("categories-editor-container");
+      catContainer.innerHTML = "";
+
+      state.categories.forEach((cat, cIdx) => {
+        const block = document.createElement("div");
+        block.className = "category-block";
+
+        const header = document.createElement("div");
+        header.className = "category-header";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = cat.name;
+        nameInput.style.maxWidth = "220px";
+        nameInput.placeholder = "שם קטגוריה";
+
+        const hintInput = document.createElement("input");
+        hintInput.type = "text";
+        hintInput.value = cat.hint || "";
+        hintInput.style.flex = "1";
+        hintInput.style.minWidth = "180px";
+        hintInput.placeholder = "רמז כללי לאימפוסטר";
+
+        const saveCatBtn = document.createElement("button");
+        saveCatBtn.className = "btn-secondary";
+        saveCatBtn.textContent = "שמור פרטי קטגוריה";
+        saveCatBtn.addEventListener("click", () => {
+          const newName = nameInput.value.trim();
+          if (!newName) return alert("שם קטגוריה לא יכול להיות ריק.");
+          state.categories[cIdx].name = newName;
+          state.categories[cIdx].hint = hintInput.value.trim();
+          saveState(`הקטגוריה "${newName}" עודכנה.`);
+        });
+
+        const delCatBtn = document.createElement("button");
+        delCatBtn.className = "btn-danger";
+        delCatBtn.textContent = "מחק קטגוריה";
+        delCatBtn.addEventListener("click", () => {
+          if (state.categories.length === 1) {
+            return alert("חייבת להישאר לפחות קטגוריה אחת.");
+          }
+          if (!confirm(`למחוק את הקטגוריה "${cat.name}"?`)) return;
+          state.categories.splice(cIdx, 1);
+          saveState("הקטגוריה נמחקה.");
+        });
+
+        header.append(nameInput, hintInput, saveCatBtn, delCatBtn);
+
+        const wordsChips = document.createElement("div");
+        wordsChips.className = "chip-list";
+        cat.words.forEach((word, wIdx) => {
+          const wChip = document.createElement("div");
+          wChip.className = "chip";
+
+          const wText = document.createElement("span");
+          wText.textContent = word;
+          wText.title = "לחץ לעריכת מילה";
+          wText.style.cursor = "pointer";
+          wText.addEventListener("click", () => {
+            const edited = prompt("ערוך מילה:", word);
+            if (edited && edited.trim()) {
+              state.categories[cIdx].words[wIdx] = edited.trim();
+              saveState("המילה עודכנה.");
+            }
+          });
+
+          const wDel = document.createElement("button");
+          wDel.textContent = "×";
+          wDel.title = "מחק מילה";
+          wDel.addEventListener("click", () => {
+            state.categories[cIdx].words.splice(wIdx, 1);
+            saveState("המילה נמחקה.");
+          });
+
+          wChip.append(wText, wDel);
+          wordsChips.appendChild(wChip);
+        });
+
+        const addWordsRow = document.createElement("div");
+        addWordsRow.className = "row";
+        addWordsRow.style.marginTop = "12px";
+
+        const addWordInput = document.createElement("input");
+        addWordInput.type = "text";
+        addWordInput.placeholder = "הוסף מילים לקטגוריה זו (מופרדות בפסיק)...";
+        addWordInput.style.flex = "1";
+        addWordInput.style.minWidth = "200px";
+
+        const addWordBtn = document.createElement("button");
+        addWordBtn.className = "btn-secondary";
+        addWordBtn.textContent = "הוסף מילים";
+        addWordBtn.addEventListener("click", () => {
+          const toAdd = parseWordsInput(addWordInput.value);
+          if (!toAdd.length) return;
+          state.categories[cIdx].words = [...new Set([...state.categories[cIdx].words, ...toAdd])];
+          addWordInput.value = "";
+          saveState("המילים נוספו לקטגוריה.");
+        });
+
+        addWordsRow.append(addWordInput, addWordBtn);
+
+        block.append(header, wordsChips, addWordsRow);
+        catContainer.appendChild(block);
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
